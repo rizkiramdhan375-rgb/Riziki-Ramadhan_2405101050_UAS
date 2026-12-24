@@ -1,0 +1,423 @@
+/* ===== dasar tata letak ===== */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.2;margin:0 0 12px}
+h1{font-size:40px}h2{margin-top:28px}h3{font-size:22px}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.i{vertical-align:-3px;flex:none}
+.pgbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main{max-width:1160px;margin:0 auto;padding:24px 18px 90px}
+.nav{max-width:1160px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.nav .l{font-weight:500}.nav .l.on,.nav .l:hover{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+td.row{display:table-cell;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cols,.dg,.dg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.dg{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.dg,.dg2{margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.no{color:var(--bad)}.err{color:var(--bad);min-height:20px}
+em{font-style:normal}
+.tot,.amt,.big{font-size:24px;font-weight:700}
+/* Form & tombol */
+label{display:block;margin:10px 0 4px;font-weight:500}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+input[type=radio]{width:auto}
+input[type=date]{width:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font:inherit;background:var(--pri);color:var(--pt)}
+.btn.s{padding:5px 14px;font-size:13px}
+.btn.d{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+/* Produk */
+.pc{position:relative;display:flex}
+.prod{display:flex;flex-direction:column;gap:6px;width:100%;padding:14px}
+.prod b{font-size:17px}
+.vial{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art-img{width:100%;height:100%;object-fit:cover;display:block}
+.art{height:100%;width:auto;aspect-ratio:1;--c1:hsl(var(--h) 42% 48%);--c2:hsl(var(--h) 35% 24%)}
+.pr{display:flex;justify-content:space-between;margin-top:auto;font-weight:600}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;margin:0 4px 4px 0}
+.fav{position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.pc:hover .fav{translate:0 -4px}
+.fav.on{color:var(--bad)}.fav.on svg{fill:currentColor}
+.pyr{display:grid;gap:8px}.pyr div{background:var(--soft);border-radius:10px;padding:10px 14px}.pyr small{display:block;color:var(--mut)}
+
+/* Tabel & status */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.st,.pill,.nb{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--soft)}
+.st.Selesai,.st.Diproses,.st.Dikemas,.st.Dikirim{color:var(--ok)}
+.st.Ditolak,.st.Dibatalkan,.st.Kedaluwarsa,.pill.no{color:var(--bad)}
+.st.Menunggu,.pill.warn{color:var(--acc)}
+
+/* Dasbor */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.side{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.side a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
+.side a.on,.side a:not(.btn):hover{background:var(--soft);color:var(--pri)}
+.side .mt{flex:1}.side .shop{justify-content:center;margin-top:10px}
+.side .ttl{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);margin:10px 10px 2px}
+.who{display:flex;gap:10px;align-items:center;min-width:0}.who div{min-width:0}.who small{display:block;color:var(--mut);overflow-wrap:anywhere}
+.av,.fi,.ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--c,var(--pri));flex:none}
+.av{background:var(--pri);color:var(--pt);font-weight:700}
+.ph{margin-bottom:18px}.ph h1{margin:2px 0}.ph p,.crumb{margin:0;color:var(--mut)}
+.dh,.hero{isolation:isolate}
+.dh{position:relative;overflow:hidden;border-radius:20px;padding:26px;margin-bottom:14px;color:#fff;background:var(--wp-banner,linear-gradient(120deg,#1e2d26,#2c3e35 60%,#52796f));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.dh h2{margin:4px 0}.dh p{margin:0 0 10px}
+.wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#ffffff22;border-radius:99px;padding:4px 12px;font-size:13px}
+.kpi,.mini,.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:14px}
+.k,.mini .card,.stat .card{display:flex;flex-direction:column;gap:6px}
+.k b,.mini b,.stat b{font-size:24px}.spark{width:100%;height:34px}
+.seg button{font:inherit;border:1px solid var(--line);background:none;color:var(--ink);padding:4px 10px;cursor:pointer}
+.seg button.on{background:var(--pri);color:var(--pt)}
+.sumrow{display:flex;flex-wrap:wrap;gap:16px;color:var(--mut);margin-bottom:8px}
+.pt{fill:var(--card);stroke:var(--pri);stroke-width:2}.pt.s{opacity:0}.pt.s:hover{opacity:1}
+.donut{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut span{width:88px;height:88px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}
+.lg{flex:1}.lg div{display:flex;align-items:center;gap:8px}.lg i{width:10px;height:10px;border-radius:3px}.lg b{margin-left:auto}
+.lrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.grow{flex:1;min-width:0}.grow>small{display:block}.rt{text-align:right}.rt small{display:block}
+.th{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;overflow:hidden;background:var(--soft);flex:none}
+.bar{height:7px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.bi{display:grid;grid-template-columns:1fr auto;gap:4px;margin-bottom:10px}.bi .bar{grid-column:1/-1}
+.goal{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.ring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 58%,transparent 60%),conic-gradient(var(--pri) calc(var(--p)*1%),var(--soft) 0)}
+.wk{display:flex;gap:8px;height:140px}.wk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}.wk i{background:var(--pri);border-radius:6px 6px 0 0}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.sk{display:flex;gap:10px}
+.sb{display:grid;grid-template-columns:52px 1fr 26px;gap:6px;align-items:center;font-size:12px}.sb em{text-align:right}
+.trk{display:flex;gap:4px}.trk div{flex:1;text-align:center;color:var(--mut)}.trk i{display:block;height:6px;border-radius:9px;background:var(--soft)}.trk .on{color:var(--ok)}.trk .on i{background:var(--ok)}
+
+/* Pembayaran */
+.pstep{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.pstep span{padding:3px 12px;border-radius:99px;background:var(--soft);color:var(--mut)}.pstep .on{background:var(--pri);color:var(--pt)}
+.qrbox{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.qr{width:220px;height:auto}
+.rek{background:var(--soft);border-radius:12px;padding:14px}.locked{opacity:.5}
+
+/* Toast & wallpaper */
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+#toast.on{opacity:1}
+.wp-btn{position:fixed;right:14px;bottom:14px;z-index:30;font:inherit;font-size:13px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+.wp-panel{position:fixed;right:14px;bottom:60px;z-index:30;width:260px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.wp-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.wp-sw button{height:44px;border:2px solid transparent;border-radius:8px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;cursor:pointer}
+.wp-sw button.on{border-color:var(--acc)}
+.wp-act{display:flex;gap:8px;margin-bottom:8px}.wp-act label{margin:0}
+
+/* ===== 1. VARIABEL WARNA NATURAL & ELEGAN ===== */
+:root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #f9f6f0;          /* Warm Alabaster */
+    --card: #ffffff;        /* Crisp Ivory */
+    --ink: #1f2421;         /* Deep Charcoal Pine */
+    --mut: #646b66;         /* Muted Sage Grey */
+    --line: #e6dfd3;        /* Raw Clay Border */
+    --pri: #2c3e35;         /* Botanical Forest Green */
+    --pt: #f9f6f0;          /* Teks di atas Primary */
+    --acc: #b87d4b;         /* Warm Amber / Terracotta */
+    --soft: #efe9de;        /* Soft Sand */
+    --ok: #2d6a4f;          /* Natural Leaf Green */
+    --bad: #a43820;         /* Muted Rust Red */
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #141715;
+        --card: #1c211e;
+        --ink: #efeae1;
+        --mut: #9aa39d;
+        --line: #2d3530;
+        --pri: #84a594;
+        --pt: #141715;
+        --soft: #242b27;
+        --ok: #74c69d;
+        --bad: #e07a5f;
+    }
+}
+
+/* ===== 2. HEADER MINIMALIS (GLASSMORPHISM HALUS) ===== */
+header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font: 600 28px "Cormorant Garamond", Georgia, serif;
+    margin-right: auto;
+    letter-spacing: 0.8px;
+    color: var(--ink);
+}
+
+.brand i {
+    font-style: italic;
+    color: var(--acc);
+    font-weight: 500;
+}
+
+/* ===== 3. HERO EDITORIAL (ASYMMETRIC ATELIER) ===== */
+.hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+    background: var(--wp-banner, var(--soft));
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 48px 42px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--acc);
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    margin: 0 0 16px;
+    color: var(--ink);
+}
+
+.hero h1 em {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: inherit;
+    color: var(--acc);
+}
+
+.hero p {
+    max-width: 460px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--mut);
+    margin: 0 0 26px;
+}
+
+/* Visual Botol Kaca Amber di Sisi Kanan Hero */
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.arch-frame {
+    width: 240px;
+    height: 300px;
+    border-radius: 130px 130px 16px 16px;
+    background: linear-gradient(165deg, #e5dccb 0%, #d5c7b2 100%);
+    border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 2px 12px rgb(255 255 255 / 0.45);
+}
+
+.arch-frame::after {
+    content: "HAND-POURED IN SMALL BATCHES";
+    position: absolute;
+    bottom: 14px;
+    font-size: 9.5px;
+    letter-spacing: 1.8px;
+    color: var(--pri);
+    opacity: 0.75;
+    font-weight: 700;
+}
+
+/* ===== 4. KARTU PRODUK & KATEGORI NATURAL ===== */
+.sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 44px 0 18px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+}
+
+.sec-head h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.sec-head a {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--acc);
+}
+
+.prod {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.prod:hover {
+    transform: translateY(-4px);
+    border-color: var(--acc);
+    box-shadow: 0 14px 28px rgb(44 62 53 / 0.07);
+}
+
+.vial {
+    height: 145px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: linear-gradient(145deg, #f3ede2, #e8dfd0);
+}
+
+.chip {
+    background: var(--soft);
+    color: var(--pri);
+    border: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.4px;
+}
+
+/* Kartu Kategori Scent Family */
+.fam-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.fam-card:hover {
+    background: var(--pri);
+    color: var(--pt);
+    border-color: var(--pri);
+}
+
+.fam-card:hover small {
+    color: color-mix(in srgb, var(--pt) 78%, transparent);
+}
+
+/* Banner Quiz & Keunggulan */
+.quiz-banner {
+    margin-top: 42px;
+    background: var(--pri);
+    color: var(--pt);
+    border-radius: 20px;
+    padding: 32px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.quiz-banner h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+.quiz-banner p {
+    margin: 0;
+    opacity: 0.85;
+    max-width: 500px;
+}
+
+.pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.pillar {
+    padding: 20px;
+    border-top: 2px solid var(--line);
+}
+
+.pillar b {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 4px;
+    color: var(--pri);
+}
+
+/* Penyesuaian Tombol */
+.btn {
+    border-radius: 99px;
+    padding: 10px 22px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.btn.a {
+    background: var(--acc);
+    color: #fff;
+}
+
+.btn.g {
+    background: transparent;
+    border: 1px solid var(--pri);
+    color: var(--pri);
+}
+
+.btn.g:hover {
+    background: var(--pri);
+    color: var(--pt);
+}
+
+@media (max-width: 760px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+    }
+    .hero-visual {
+        display: none;
+    }
+    .quiz-banner {
+        padding: 26px 22px;
+    }
+}
+
+/* ===== Wallpaper gelap / unggahan ===== */
+body[data-wp=custom] .hero,body[data-wp=custom] .dh{background:linear-gradient(#0007,#0007),var(--wp-img) center/cover}
+body[data-wp] .hero :is(h1,h1 em,p,.eyebrow),body[data-wp] .hero .btn.g{color:#fff;border-color:#fff}
+body[data-wp] .wall{opacity:.4}
+
+@media (max-width:860px){
+    .shell,.cols,.dg,.dg2{grid-template-columns:minmax(0,1fr)}
+    h1{font-size:32px!important}
+    .hero h1{font-size:36px!important}
+}
+@media print{header,.side,.wp-btn,.pgbg{display:none!important}.shell{display:block}}
+
+/* Foto produk tampil utuh */
+.prod .vial{height:220px}
+.cols .vial{height:280px!important}
+.vial .art-img{object-fit:contain}
